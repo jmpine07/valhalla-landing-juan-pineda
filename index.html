@@ -4,25 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Valhalla | Auditoria de Software</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script>
+    tailwind.config = {
+        corePlugins: { preflight: false },
+        theme: {
+        extend: {
+            colors: { ink: '#0D121C', surface: '#1C2333', footer: '#1F293B', accent: '#D6F98A', muted: '#8A93A6', error: '#FF6B6B' },
+            fontFamily: { sans: ['Inter', 'Arial', 'sans-serif'] },
+            borderRadius: { pill: '999px', card: '24px' }
+        }
+        }
+    }
+    </script>
 </head>
-<body>
-    <header>
+<body class="bg-[#0D121C] text-white font-var(--semi-bold) overflow-x-hidden">
+    <header class="relative z-50">
 
-        <div>
+        <div class="max-w-5xl mx-auto px-6 py-6 flex justify-between items-center">
 
-            <a href="#inicio">
-                <img src="img/logo.png" alt="" class="size-6">
+            <a href="#inicio" class="flex items-center gap-2 text-xl font-bold tracking-wide">
+                <img src="img/logo.png" alt="" class="size-36">
                 <span>Valhalla</span>
             </a>
             
             <nav>
 
-                <a href="#nosotros">Nosotros</a>
-                <a href="#servicios">Servicios</a>
-                <a href="#preguntas">Preguntas</a>
-                <a href="#testimonios">Testimonios</a>
-                <a href="#precios">Precios</a>
+                <a href="#nosotros" class="text-white hover:text-[#D6F98A]">Nosotros</a>
+                <a href="#servicios" class="text-white hover:text-[#D6F98A]">Servicios</a>
+                <a href="#preguntas" class="text-white hover:text-[#D6F98A]">Preguntas</a>
+                <a href="#testimonios" class="text-white hover:text-[#D6F98A]">Testimonios</a>
+                <a href="#precios" class="text-white hover:text-[#D6F98A]">Precios</a>
 
             </nav>
         </div>
@@ -30,9 +45,9 @@
 
     <main>
 
-        <section id="inicio">
+        <section id="inicio" class="min-h-screen flex flex-col justify-center items-center text-center px-6">
 
-            <h1>
+            <h1 class="text-3xl sm:text-5xl md:text-7xl font-bold leading-tight mb-8 text-center bg-gradient-to-r from-[#D6F98A] to-white bg-clip-text text-transparent">
                 <span class="block">
                     Soluciones inteligentes para hacer crecer 
                 </span>
@@ -41,8 +56,9 @@
                 </span>
             </h1>
 
-            <p>"Auditamos tu código, detectamos riesgos antes de que lleguen a producción y te
-                ayudamos a lanzar software confiable."
+            <p class="text-lg sm:text-xl text-center max-w-2xl mx-auto">
+                Auditamos tu código, detectamos riesgos antes de que lleguen a producción y te
+                ayudamos a lanzar software confiable.
             </p>
 
             <form class="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto">
@@ -61,17 +77,17 @@
 
         </section>
 
-        <section id="nosotros">
+        <section id="nosotros" class="px-4 py-20 sm:py-28">
 
-            <div>
+            <div class="mx-auto grid w-[min(1120px,100%)] items-center gap-10 md:grid-cols-2">
 
                 <div>
 
-                    <h2>
+                    <h2 class="mb-4 text-3xl font-bold tracking-[-.045em] sm:text-5xl">
                         El mejor lugar para auditar tu software
                     </h2>
                     
-                    <p>
+                    <p class="mb-6 text-muted">
                         Combinamos revisiones humanas y herramientas automáticas para encontrar errores,
                         vulnerabilidades y deuda técnica. Te entregamos un reporte claro, con prioridades y pasos
                         concretos para corregir.
@@ -91,21 +107,21 @@
 
         </section>
 
-        <section id="servicios">
+        <section id="servicios" class="bg-[#101722] px-4 py-20 sm:py-28">
 
-            <div>
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-8 md:gap-16 items-center">
                 
-                <div>
+                <div class="w-full md:w-1/2">
                     
-                    <span>
+                    <span class="text-[#D6F98A] text-sm font-semibold">
                         Cómo funciona
                     </span>
                     
-                    <h2>
+                    <h2 class="mb-4 text-3xl font-bold tracking-[-.045em] sm:text-5xl">
                         Acompañamos a equipos en toda Latinoamérica
                     </h2>
                     
-                    <p>
+                    <p class="mb-6 text-muted">
                         Startups, agencias y áreas de TI confían en nosotros
                         para mantener su software sano mientras crecen.
                     </p>
@@ -113,22 +129,22 @@
                 </div>
                 
                 <!-- Lista de servicios -->
-                <div>
+                <div class="w-full md:w-1/2 flex flex-col gap-8">
                     
                     <!-- Servicio 1 -->
                     <article>
                         
-                        <span>
-                        logo-pequeño
+                        <span class="bg-[#D6F98A] text-[#0D121C] w-12 h-12 rounded-full flex items-center justify-center text-2xl shrink-0">
+                        <img src="img/tornillo.png" alt="Tornillo" class="w-8 h-8">
                         </span>
                         
                         <div>
 
-                            <h3>
+                            <h3 class="text-xl font-bold mb-2">
                                 Publicación
                             </h3>
                             
-                            <p>
+                            <p class="text-[#8A93A6] leading-relaxed">
                                 Planea, revisa y publica cada versión con controles
                                 de calidad automáticos.
                             </p>
@@ -141,7 +157,7 @@
                     <article class="flex items-start gap-4">
                         
                         <span class="bg-[#D6F98A] text-[#0D121C] w-12 h-12 rounded-full flex items-center justify-center text-2xl shrink-0">
-                        logo-pequeño
+                        <img src="img/histograma.png" alt="Analítica" class="w-8 h-8">
                         </span>
                         
                         <div>
@@ -162,7 +178,7 @@
                     <!-- Servicio 3 -->
                     <article class="flex items-start gap-4">
                         <span class="bg-[#D6F98A] text-[#0D121C] w-12 h-12 rounded-full flex items-center justify-center text-2xl shrink-0">
-                        logo-pequeño
+                        <img src="img/histograma.png" alt="Acompañamiento" class="w-8 h-8">
                         </span>
                         
                         <div>
@@ -186,7 +202,7 @@
         
         </section>
 
-        <section id="preguntas">
+        <section id="preguntas" class="bg-[#101722] px-4 py-20 sm:py-28">
 
             <h2>¿Cómo podemos ayudarte?</h2>
             <p>Suscríbete a nuestro boletín y recibe novedades
@@ -195,17 +211,17 @@
 
         </section>
 
-        <section id="testimonios">
+        <section id="testimonios" class="px-4 sm:px-8 py-12 md:py-24 bg-[#0D121C]">
 
             <h2>Testimonios</h2>
             <p>Lee lo que nuestros clientes dicen sobre nosotros.</p>
         </section>
 
-        <section id="precios">
+        <section id="precios" class="px-4 sm:px-8 py-12 md:py-24 bg-[#0D121C]">
 
             <h2>Precios</h2>
             <p>Ofrecemos planes de precios competitivos para adaptarnos a tus necesidades.</p>
-            
+
         </section>
 
     </main>
